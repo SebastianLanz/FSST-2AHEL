@@ -1,6 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+const char *image[] = {
+    "+--------+",
+    "|        |",
+    "|        O",
+    "|       / \\",
+    "|       / \\",
+    "|",
+};
+
+void paint(const char **image, int n) {
+    for (int i = 0; i < n; i++) {
+        printf("%s\n", image[i]);
+    }
+}
+
 struct HangmanWord {
     char *secret;
     char *guessed;
@@ -85,6 +100,7 @@ int main() {
     for (int i = 0; i < trails || !check(&hw);) {
         dump(hw.guessed);
         i += reveal(&hw, ask()) == 0;
+        paint(image, i);
     }
 
     free(hw.guessed);
