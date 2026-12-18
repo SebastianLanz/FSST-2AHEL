@@ -12,7 +12,7 @@ int menu() {
     int x;
     printf("Was moechten Sie tun?\n(1) Kontakt anlegen\n(2) Kontakt bearbeiten\n(3) Kontakt suchen\n(4) Kontakte auflisten\n");
     scanf("%d", &x);
-    if (x >= 1 && x <= 3) {
+    if (x >= 1 && x <= 4) {
         return x;
     }
     else {
@@ -22,7 +22,6 @@ int menu() {
 }
 
 void create(struct Contact *c) {
-
     printf("Geben Sie den Vornamen ein:\n");
     scanf("%s", &c->firstname);
     printf("Geben Sie den Nachnamen ein:\n");
